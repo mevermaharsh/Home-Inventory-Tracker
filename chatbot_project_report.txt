@@ -1,0 +1,187 @@
+==============================
+CHATBOT PROJECT REPORT
+==============================
+
+------------------------------
+Section A: Project Overview
+------------------------------
+
+Q1. Type of Chatbot Developed
+[Select one]
+- Rule-based: 
+- Retrieval-based: 
+- Generative (LLM-based): 
+- Hybrid: 
+
+Selected Option: Rule-based
+
+
+Q2. Platform Used for Deployment
+[Select all that apply]
+- Web Application: 
+- Mobile Application: 
+- Desktop Application: 
+- Messaging Platform (WhatsApp/Telegram/Slack): 
+- Cloud API only (no UI): 
+
+Selected Option(s): Web Application
+
+
+Q3. Deployment Link / Access Details
+
+Deployment URL / App Link:
+Local Development Server (e.g., http://localhost:5173)
+
+
+------------------------------
+Section B: Model & API Details
+------------------------------
+
+Q4. Type of API Used
+[Select one]
+- OpenAI API: 
+- Google Gemini API: 
+- Azure OpenAI API: 
+- Custom REST API: 
+- Local Model API: 
+
+Selected Option: Custom REST API (Client-side logic)
+
+
+Q5. Model Name Used
+
+Model Name:
+None (Hardcoded Keyword Matching)
+
+
+Q6. Model Version
+
+Model Version / Release:
+N/A
+
+
+------------------------------
+Section C: Context & Data Handling
+------------------------------
+
+Q7. Contextual Memory Usage
+[Select one]
+- No memory (single-turn chatbot): 
+- Session-based memory: 
+- Long-term memory (database/vector store): 
+- Hybrid memory approach: 
+
+Selected Option: No memory (single-turn chatbot)
+
+
+Q8. Flow of Data in the Chatbot
+
+Brief Explanation:
+User inputs a query in the React UI, which is captured by state.
+The client-side JavaScript converts the query to lowercase.
+It matches the query against predefined keywords (e.g., 'add', 'search').
+A corresponding hardcoded response is returned and displayed in the UI.
+
+
+------------------------------
+Section D: Model Configuration & Behavior
+------------------------------
+
+Q9. Model Parameters Used
+
+Parameter               Value           Not Applicable
+------------------------------------------------------
+Temperature             N/A             [X]
+Top-p / Probability     N/A             [X]
+Input Token Limit       N/A             [X]
+Output Token Limit      N/A             [X]
+
+
+Q10. Thinking Level & Role Assignment
+
+Thinking Level:
+- Basic (direct answers): 
+- Intermediate (context-aware reasoning): 
+- Advanced (multi-step reasoning): 
+
+Selected Option: Basic (direct answers)
+
+Role Assigned to Model:
+- Assistant: 
+- Tutor: 
+- Customer Support Agent: 
+- Domain Expert: 
+
+Selected Option: Assistant
+
+
+------------------------------
+Section E: Technology Stack
+------------------------------
+
+Q11. Technology Stack Used
+
+Frontend:
+React.js, Vite, HTML5, Vanilla CSS
+
+Backend:
+N/A (Client-side logic)
+
+Database / Vector Store:
+LocalStorage
+
+Cloud / Hosting:
+Local Development
+
+
+------------------------------
+Section F: Implementation Evidence
+------------------------------
+
+Q12. API Call Screenshot / Code Snippet
+
+(Paste code below showing API request and response)
+
+----------------------------------------
+CODE SNIPPET START
+----------------------------------------
+
+  const handleSend = (e) => {
+    e.preventDefault();
+    if (!inputValue.trim()) return;
+
+    const userMsg = { id: Date.now(), text: inputValue, sender: 'user' };
+    setMessages(prev => [...prev, userMsg]);
+    setInputValue('');
+
+    // Simulate bot response
+    setTimeout(() => {
+      let botResponse = "I'm a simple bot. I don't know much yet!";
+      const lowerInput = userMsg.text.toLowerCase();
+      
+      if (lowerInput.includes('hello') || lowerInput.includes('hi')) {
+        botResponse = "Hi there! Need help with your inventory?";
+      } else if (lowerInput.includes('add')) {
+        botResponse = "To add an item, click the 'Add Item' button in the top header.";
+      } else if (lowerInput.includes('delete') || lowerInput.includes('remove')) {
+        botResponse = "You can delete items from the 'My Items' view by clicking the trash icon.";
+      } else if (lowerInput.includes('search')) {
+        botResponse = "Use the search bar at the top to find items by name or location.";
+      } else if (lowerInput.includes('dashboard')) {
+        botResponse = "The dashboard gives you a quick overview of your total items, value, and low stock items.";
+      } else if (lowerInput.includes('setting')) {
+        botResponse = "You can update your profile name, age, app theme, and primary color in the Settings view.";
+      }
+
+      setMessages(prev => [...prev, { id: Date.now() + 1, text: botResponse, sender: 'bot' }]);
+    }, 1000);
+  };
+
+----------------------------------------
+CODE SNIPPET END
+----------------------------------------
+
+
+==============================
+END OF REPORT
+==============================
